@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 6: Take My Advice - 3 Grammar | Mega Goal 1</title>
+  <style>
+    /* =====================================================================
+       BASE DESIGN TOKENS (CLEAN TEAL/SLATE/AMBER PALETTE, NO PURPLE, NO EMOJIS)
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, 'Noto Sans Arabic', Arial, sans-serif;
+      background-color: #f4f7f6;
+      color: #162229;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      opacity: 1;
+      visibility: visible;
+      -webkit-tap-highlight-color: rgba(15, 118, 110, 0.14);
+    }
+
+    .ar-text {
+      font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* =====================================================================
+       FIXED TOP HEADER & QUICK JUMP NAVIGATION BAR
+       ===================================================================== */
+    .fixed-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background-color: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .header-main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .unit-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: #0f766e;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .title-stack {
+      min-width: 0;
+    }
+
+    .meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .badge-teal {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: #e6f4f1;
+      color: #0f514c;
+      border: 1px solid #99d5cc;
+    }
+
+    .badge-amber {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: #fef3c7;
+      color: #78350f;
+      border: 1px solid #fcd34d;
+    }
+
+    .main-heading-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .main-heading-text span {
+      color: #0f766e;
+    }
+
+    .lang-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid #d97706;
+      background-color: #fffbeb;
+      color: #78350f;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      flex-shrink: 0;
+    }
+
+    .lang-switch-btn:hover {
+      background-color: #fef3c7;
+    }
+
+    .lang-switch-btn:active {
+      transform: scale(0.98);
+    }
+
+    .lang-switch-btn.is-ar {
+      background-color: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    .jump-strip {
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      padding: 7px 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .jump-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .jump-strip-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .jump-caption {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: 0.05em;
+      margin-right: 4px;
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .jump-pill:hover {
+      border-color: #0f766e;
+      color: #0f766e;
+      background-color: #f0fdfa;
+    }
+
+    .jump-pill.comp-pill {
+      background-color: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .jump-pill.comp-pill:hover {
+      background-color: #115e59;
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       MAIN CONTENT LAYOUT & ANCHOR SCROLL OFFSET
+       ===================================================================== */
+    .lesson-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding-top: 124px;
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: 110px;
+    }
+
+    .scroll-anchor {
+      scroll-margin-top: 126px;
+    }
+
+    /* =====================================================================
+       NEAR-WORD POPOVER FOR ARABIC MEANING (APPEARS RIGHT NEXT TO TAPPED WORD)
+       ===================================================================== */
+    .word-popover {
+      position: fixed;
+      z-index: 1200;
+      display: none;
+      width: 280px;
+      max-width: calc(100vw - 24px);
+      background-color: #ffffff;
+      border: 2px solid #0f766e;
+      border-radius: 12px;
+      padding: 11px 13px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    }
+
+    .word-popover.visible {
+      display: block;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .popover-word-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .popover-en {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f766e;
+    }
+
+    .popover-pos {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background-color: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .popover-close {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .popover-close:hover {
+      background-color: #e2e8f0;
+    }
+
+    .popover-ar {
+      font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+      direction: rtl;
+      text-align: right;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      background-color: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 5px 10px;
+      margin-bottom: 6px;
+    }
+
+    .popover-note {
+      font-size: 0.8rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    /* Clickable word tokens */
+    .w-tok {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 0 1px;
+      border-bottom: 1px dashed transparent;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .w-tok:hover {
+      background-color: #ccfbf1;
+      border-bottom-color: #0f766e;
+      color: #0f514c;
+    }
+
+    .w-tok.active-tok {
+      background-color: #fde68a;
+      border-bottom: 2px solid #b45309;
+      color: #78350f;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       STUDY GUIDE BANNER
+       ===================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(15, 118, 110, 0.16);
+    }
+
+    .hero-card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-card p {
+      font-size: 0.94rem;
+      color: #e6fffa;
+    }
+
+    .hero-card .ar-note {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fef3c7;
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* =====================================================================
+       GRAMMAR & EXERCISE CARDS
+       ===================================================================== */
+    .card-block {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .page-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .explain-panel {
+      background-color: #f0fdfa;
+      border-left: 4px solid #0f766e;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .explain-panel.ar-explain {
+      background-color: #fffbeb;
+      border-left: none;
+      border-right: 4px solid #d97706;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .explain-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #0f766e;
+      margin-bottom: 6px;
+    }
+
+    .explain-panel.ar-explain .explain-label {
+      color: #92400e;
+      letter-spacing: 0;
+      font-size: 0.94rem;
+    }
+
+    .explain-copy {
+      font-size: 0.96rem;
+      color: #1e293b;
+    }
+
+    .explain-copy p + p {
+      margin-top: 8px;
+    }
+
+    .three-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .form-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .form-box-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #0f766e;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .sample-row {
+      font-size: 0.95rem;
+      color: #0f172a;
+      padding: 4px 0;
+    }
+
+    .sample-row strong {
+      color: #0f514c;
+    }
+
+    /* Phrasal Verbs Tables */
+    .sub-heading {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f514c;
+      margin: 16px 0 10px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    table.verb-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      background-color: #ffffff;
+    }
+
+    table.verb-table th {
+      background-color: #0f766e;
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    table.verb-table td {
+      padding: 10px 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.92rem;
+      vertical-align: top;
+    }
+
+    .meaning-tag {
+      display: inline-block;
+      background-color: #fef3c7;
+      color: #78350f;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .ar-verb-line {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #b45309;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .rule-callout {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #d97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    .rule-callout h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    /* =====================================================================
+       EXERCISES (CLEAN QUESTION + "اضغط هنا لاظهار الجواب" BUTTON, NO INPUT BOX)
+       ===================================================================== */
+    .q-card {
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .q-card.is-example {
+      background-color: #f0fdfa;
+      border-color: #99f6e4;
+    }
+
+    .q-top-flex {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .q-text {
+      font-size: 0.98rem;
+      color: #0f172a;
+      font-weight: 500;
+      flex: 1 1 320px;
+    }
+
+    .q-index {
+      font-weight: 800;
+      color: #0f766e;
+      margin-right: 6px;
+    }
+
+    .ex-tag {
+      display: inline-block;
+      background-color: #0f766e;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .show-ans-btn {
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background-color: #0f766e;
+      color: #ffffff;
+      font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      flex-shrink: 0;
+    }
+
+    .show-ans-btn:hover {
+      background-color: #115e59;
+    }
+
+    .show-ans-btn:active {
+      transform: scale(0.98);
+    }
+
+    .show-ans-btn.is-open {
+      background-color: #b45309;
+    }
+
+    .show-ans-btn.is-open:hover {
+      background-color: #92400e;
+    }
+
+    .ans-drawer {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: #ffffff;
+      border: 2px solid #0f766e;
+    }
+
+    .ans-drawer.open {
+      display: block;
+    }
+
+    .ans-value {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f514c;
+    }
+
+    .ans-sub-en {
+      font-size: 0.86rem;
+      color: #334155;
+      margin-top: 4px;
+    }
+
+    .ans-sub-ar {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #92400e;
+      margin-top: 4px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* =====================================================================
+       CLASSROOM COMPETITION SECTION (TEAM A VS TEAM B + TIMER + AUDIO)
+       ===================================================================== */
+    .comp-section {
+      background-color: #ffffff;
+      border: 2px solid #0f766e;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.1);
+    }
+
+    .teams-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .team-panel {
+      border-radius: 14px;
+      padding: 16px;
+      border: 2px solid #cbd5e1;
+      background-color: #f8fafc;
+      text-align: center;
+    }
+
+    .team-panel.a {
+      border-color: #0f766e;
+      background-color: #f0fdfa;
+    }
+
+    .team-panel.b {
+      border-color: #d97706;
+      background-color: #fffbeb;
+    }
+
+    .team-input {
+      width: 100%;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    .team-score {
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .score-btns {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pt-btn {
+      min-width: 54px;
+      min-height: 42px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid #94a3b8;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .pt-btn.add {
+      background-color: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    .pt-btn.add:hover {
+      background-color: #115e59;
+    }
+
+    .pt-btn.sub {
+      background-color: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .pt-btn.sub:hover {
+      background-color: #fee2e2;
+    }
+
+    .team-select-btn {
+      min-height: 36px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 2px solid #0f766e;
+      background-color: #ffffff;
+      color: #0f766e;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .team-select-btn.active-team {
+      background-color: #0f766e;
+      color: #ffffff;
+    }
+
+    .team-panel.b .team-select-btn {
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .team-panel.b .team-select-btn.active-team {
+      background-color: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .arena-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .arena-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .arena-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background-color: #e6f4f1;
+      color: #0f514c;
+    }
+
+    .active-turn-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 7px;
+      background-color: #fef3c7;
+      color: #78350f;
+      border: 1px solid #f59e0b;
+    }
+
+    .arena-q {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mcq-option-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .mcq-option-btn:hover:not(:disabled) {
+      border-color: #0f766e;
+      background-color: #f0fdfa;
+    }
+
+    .mcq-option-btn.selected {
+      border-color: #d97706;
+      background-color: #fffbeb;
+      color: #78350f;
+    }
+
+    .mcq-option-btn.correct-choice {
+      border-color: #0f766e;
+      background-color: #ccfbf1;
+      color: #0f514c;
+    }
+
+    .mcq-option-btn.wrong-choice {
+      border-color: #dc2626;
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    .arena-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .next-btn {
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 2px solid #0f766e;
+      background-color: #ffffff;
+      color: #0f766e;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .next-btn:hover {
+      background-color: #f0fdfa;
+    }
+
+    .reset-match-btn {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid #94a3b8;
+      background-color: #ffffff;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .reset-match-btn:hover {
+      background-color: #f1f5f9;
+    }
+
+    .arena-ans {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background-color: #ffffff;
+      border: 2px solid #d97706;
+    }
+
+    .arena-ans.open {
+      display: block;
+    }
+
+    .feedback-line {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .feedback-line.ok {
+      color: #0f766e;
+    }
+
+    .feedback-line.bad {
+      color: #b91c1c;
+    }
+
+    @media (max-width: 640px) {
+      .lesson-container {
+        padding-top: 138px;
+      }
+
+      .scroll-anchor {
+        scroll-margin-top: 140px;
+      }
+
+      .main-heading-text {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       FIXED TOP HEADER & QUICK JUMP NAVIGATION BAR
+       ===================================================================== -->
+  <header class="fixed-header" id="fixedHeader">
+    <div class="header-main">
+      <div class="brand-left">
+        <div class="unit-box">6</div>
+        <div class="title-stack">
+          <div class="meta-badges">
+            <span class="badge-teal">MEGA GOAL 1</span>
+            <span class="badge-amber">Pages 84-85</span>
+          </div>
+          <div class="main-heading-text">Unit 6: Take My Advice - <span>3 Grammar</span></div>
+        </div>
+      </div>
+
+      <button type="button" id="langSwitchBtn" class="lang-switch-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+        </svg>
+        <span id="langSwitchLabel">شرح القواعد بالعربي</span>
+      </button>
+    </div>
+
+    <nav class="jump-strip" aria-label="Jump to lesson section">
+      <div class="jump-strip-inner">
+        <span class="jump-caption">JUMP TO:</span>
+        <a class="jump-pill" href="#sec-modals">1. Modals (Advice)</a>
+        <a class="jump-pill" href="#sec-had-better">2. Had Better</a>
+        <a class="jump-pill" href="#sec-phrasal">3. Two- &amp; Three-Word Verbs</a>
+        <a class="jump-pill" href="#sec-ex-a">Exercise A</a>
+        <a class="jump-pill" href="#sec-ex-b">Exercise B</a>
+        <a class="jump-pill" href="#sec-ex-c">Exercise C</a>
+        <a class="jump-pill" href="#sec-ex-d">Exercise D</a>
+        <a class="jump-pill comp-pill" href="#sec-competition">المسابقة التفاعلية</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       NEAR-WORD POPOVER (POSITIONED DIRECTLY BESIDE THE CLICKED WORD)
+       ===================================================================== -->
+  <div class="word-popover" id="wordPopover" role="dialog" aria-label="Word Meaning">
+    <div class="popover-header">
+      <div class="popover-word-wrap">
+        <span class="popover-en" id="popoverEn">word</span>
+        <span class="popover-pos" id="popoverPos">word</span>
+      </div>
+      <button type="button" class="popover-close" id="popoverClose" aria-label="Close meaning">&times;</button>
+    </div>
+    <div class="popover-ar" id="popoverAr">المعنى</div>
+    <div class="popover-note" id="popoverNote"></div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN LESSON CONTENT
+       ===================================================================== -->
+  <main class="lesson-container" id="lessonContainer">
+    <section class="hero-card">
+      <h2 class="word-target">Unit 6: Take My Advice - 3 Grammar</h2>
+      <p class="word-target">
+        Click or tap any English word to view its Arabic meaning right beside that word. Toggle grammar explanations between English and Arabic, and use "اضغط هنا لاظهار الجواب" on any exercise question.
+      </p>
+      <p class="ar-note">
+        اضغط على أي كلمة إنجليزية ليظهر معناها بالعربية بجانبها مباشرة، واستخدم زر تبديل اللغة في الأعلى لعرض الشرح بالعربية أو الإنجليزية.
+      </p>
+    </section>
+
+    <!-- 1. MODAL AUXILIARIES: SHOULD, OUGHT TO, MIGHT, COULD -->
+    <section class="card-block scroll-anchor" id="sec-modals">
+      <div class="card-top">
+        <h2 class="card-title word-target">Modal Auxiliaries: Should, Ought To, Might, Could</h2>
+        <span class="page-chip">Page 84</span>
+      </div>
+
+      <div class="explain-panel" id="panelModals">
+        <div class="explain-label" id="labelModals">Grammar Explanation (English)</div>
+        <div class="explain-copy" id="copyModals">
+          <p class="word-target">
+            Use should, ought to, might, and could to give advice. Ought to is stronger than should. Might and could are less strong.
+          </p>
+          <p class="word-target">
+            Follow each modal with the base form of the verb. In negative sentences, use shouldn't or ought not to.
+          </p>
+        </div>
+      </div>
+
+      <div class="three-cols">
+        <div class="form-box">
+          <div class="form-box-title word-target">Question (?)</div>
+          <div class="sample-row word-target">Should I stay, or should I go?</div>
+        </div>
+
+        <div class="form-box">
+          <div class="form-box-title word-target">Affirmative (+)</div>
+          <div class="sample-row word-target">You <strong>should</strong> stay.</div>
+          <div class="sample-row word-target">You <strong>ought to</strong> stay.</div>
+          <div class="sample-row word-target">You <strong>might</strong> stay.</div>
+          <div class="sample-row word-target">You <strong>could</strong> stay.</div>
+        </div>
+
+        <div class="form-box">
+          <div class="form-box-title word-target">Negative (-)</div>
+          <div class="sample-row word-target">You <strong>shouldn't</strong> go.</div>
+          <div class="sample-row word-target">You <strong>ought not to</strong> go.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HAD BETTER -->
+    <section class="card-block scroll-anchor" id="sec-had-better">
+      <div class="card-top">
+        <h2 class="card-title word-target">Had Better</h2>
+        <span class="page-chip">Page 84</span>
+      </div>
+
+      <div class="explain-panel" id="panelHadBetter">
+        <div class="explain-label" id="labelHadBetter">Grammar Explanation (English)</div>
+        <div class="explain-copy" id="copyHadBetter">
+          <p class="word-target">
+            Had better is used to give advice. It's stronger than should and ought to. Note: had can be contracted to 'd.
+          </p>
+          <p class="word-target">
+            Place "not" after had better for negative advice: had better not + base verb (You'd better not take it).
+          </p>
+        </div>
+      </div>
+
+      <div class="three-cols">
+        <div class="form-box">
+          <div class="form-box-title word-target">Question (?)</div>
+          <div class="sample-row word-target">Should I take this medicine?</div>
+        </div>
+
+        <div class="form-box">
+          <div class="form-box-title word-target">Affirmative (+)</div>
+          <div class="sample-row word-target">You'<strong>d better</strong> take it.</div>
+        </div>
+
+        <div class="form-box">
+          <div class="form-box-title word-target">Negative (-)</div>
+          <div class="sample-row word-target">You'<strong>d better not</strong> take it.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TWO-WORD AND THREE-WORD VERBS -->
+    <section class="card-block scroll-anchor" id="sec-phrasal">
+      <div class="card-top">
+        <h2 class="card-title word-target">Two-Word and Three-Word Verbs</h2>
+        <span class="page-chip">Page 84</span>
+      </div>
+
+      <div class="explain-panel" id="panelPhrasal">
+        <div class="explain-label" id="labelPhrasal">Grammar Explanation (English)</div>
+        <div class="explain-copy" id="copyPhrasal">
+          <p class="word-target">
+            The meaning of two- and three-word verbs is often very different from the words taken separately.
+          </p>
+          <p class="word-target">
+            Pronoun objects go between the verb and particle. Nouns can go between the verb and particle or after the particle.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading word-target">1. Verb + adverb particle</h3>
+      <div class="table-scroll">
+        <table class="verb-table">
+          <thead>
+            <tr>
+              <th class="word-target">Verb + Particle</th>
+              <th class="word-target">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="word-target">to put something off</span>
+                <span class="meaning-tag word-target">(postpone)</span>
+                <span class="ar-verb-line">يؤجل شيئا</span>
+              </td>
+              <td class="word-target">They put off the meeting until next week.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="word-target">to give something up</span>
+                <span class="meaning-tag word-target">(stop doing)</span>
+                <span class="ar-verb-line">يتوقف عن شيء / يقلع عن</span>
+              </td>
+              <td class="word-target">He gave up smoking for health reasons.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="word-target">to take something up</span>
+                <span class="meaning-tag word-target">(begin)</span>
+                <span class="ar-verb-line">يبدأ بممارسة نشاط أو هواية</span>
+              </td>
+              <td class="word-target">I'm going to take up karate.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="word-target">to throw something away</span>
+                <span class="meaning-tag word-target">(discard)</span>
+                <span class="ar-verb-line">يرمي / يتخلص من شيء</span>
+              </td>
+              <td class="word-target">Don't throw away your old clothes.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="word-target">to turn something down</span>
+                <span class="meaning-tag word-target">(refuse)</span>
+                <span class="ar-verb-line">يرفض عرضا أو طلبا</span>
+              </td>
+              <td class="word-target">The committee turned down my proposal.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading word-target">2. Verb + adverb particle + preposition</h3>
+      <div class="table-scroll">
+        <table class="verb-table">
+          <thead>
+            <tr>
+              <th class="word-target">Three-Word Verb</th>
+              <th class="word-target">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="word-target">to get along with someone</span>
+                <span class="meaning-tag word-target">(be friendly)</span>
+                <span class="ar-verb-line">ينسجم مع شخص / يكون ودودا معه</span>
+              </td>
+              <td class="word-target">I get along well with Fatima.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="word-target">to put up with someone or something</span>
+                <span class="meaning-tag word-target">(accept a bad situation)</span>
+                <span class="ar-verb-line">يتحمل شخصا أو وضعا سيئا</span>
+              </td>
+              <td class="word-target">My boss is difficult to put up with.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rule-callout">
+        <h4 class="word-target">Pronouns vs. Nouns</h4>
+        <p class="sample-row word-target">
+          Pronoun objects go between the verb and particle: I can't find my old sneakers. Did you throw <strong>them</strong> away?
+        </p>
+        <p class="sample-row word-target">
+          Nouns can go between the verb and particle or after the particle: I threw <strong>the sneakers</strong> away. / I threw away <strong>the sneakers</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXERCISE A -->
+    <section class="card-block scroll-anchor" id="sec-ex-a">
+      <div class="card-top">
+        <h2 class="card-title word-target">A. Complete the sentences using the verbs in parentheses with pronoun objects.</h2>
+        <span class="page-chip">Page 84</span>
+      </div>
+
+      <div class="q-card is-example">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="ex-tag">EXAMPLE</span>
+            <span class="word-target">I took off my sneakers and ______________________ in the locker. (put away)</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="a-ex">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="a-ex">
+          <div class="ans-value word-target">put them away</div>
+          <div class="ans-sub-en word-target">"Sneakers" is plural, so "them" goes between "put" and "away".</div>
+          <div class="ans-sub-ar">كلمة sneakers جمع فتأخذ الضمير them بين الفعل put والظرف away.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">1.</span>
+            <span class="word-target">When I received the form, I ______________________ (fill out)</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="a-1">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="a-1">
+          <div class="ans-value word-target">filled it out.</div>
+          <div class="ans-sub-en word-target">"The form" takes "it" in the past tense ("filled it out").</div>
+          <div class="ans-sub-ar">الضمير العائد على the form هو it وفي الماضي يصبح filled it out.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">2.</span>
+            <span class="word-target">I finished reading the book and ______________________ to the library. (take back)</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="a-2">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="a-2">
+          <div class="ans-value word-target">took it back</div>
+          <div class="ans-sub-en word-target">"The book" takes "it" in the past tense ("took it back").</div>
+          <div class="ans-sub-ar">الضمير العائد على the book هو it وفي الماضي يصبح took it back.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">3.</span>
+            <span class="word-target">His hair was too long, so he ______________________ for his passport photo. (cut off)</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="a-3">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="a-3">
+          <div class="ans-value word-target">cut it off</div>
+          <div class="ans-sub-en word-target">"His hair" takes "it", and the past form of "cut" is "cut".</div>
+          <div class="ans-sub-ar">كلمة hair تأخذ الضمير it والماضي من cut هو cut لتصبح cut it off.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">4.</span>
+            <span class="word-target">The magazines were old. That's why I ______________________ (throw away)</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="a-4">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="a-4">
+          <div class="ans-value word-target">threw them away.</div>
+          <div class="ans-sub-en word-target">"The magazines" is plural ("them"), and past tense of "throw" is "threw".</div>
+          <div class="ans-sub-ar">الاسم magazines جمع فيأخذ الضمير them والماضي من throw هو threw.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">5.</span>
+            <span class="word-target">When you finish using the computer, please ______________________ (turn off)</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="a-5">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="a-5">
+          <div class="ans-value word-target">turn it off.</div>
+          <div class="ans-sub-en word-target">Imperative request referring to "the computer" ("it").</div>
+          <div class="ans-sub-ar">صيغة أمر تشير إلى the computer فنستخدم الضمير it بين turn و off.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCISE B -->
+    <section class="card-block scroll-anchor" id="sec-ex-b">
+      <div class="card-top">
+        <h2 class="card-title word-target">B. Substitute the words in parentheses with two-word and three-word verbs.</h2>
+        <span class="page-chip">Page 85</span>
+      </div>
+
+      <div class="q-card is-example">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="ex-tag">EXAMPLE</span>
+            <span class="word-target">Thank you for your offer, but I'm going to have to ______________________ (refuse) your help.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="b-ex">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="b-ex">
+          <div class="ans-value word-target">turn down</div>
+          <div class="ans-sub-en word-target">"Refuse" matches "turn down".</div>
+          <div class="ans-sub-ar">كلمة refuse (يرفض) تقابل الفعل المركب turn down.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">1.</span>
+            <span class="word-target">I need to clean my closet and ______________________ (discard) a lot of old clothes.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="b-1">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="b-1">
+          <div class="ans-value word-target">throw away</div>
+          <div class="ans-sub-en word-target">"Discard" means "throw away".</div>
+          <div class="ans-sub-ar">كلمة discard (يتخلص من / يرمي) تعني throw away.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">2.</span>
+            <span class="word-target">We have to ______________________ (tolerate) our neighbors' loud voices every night.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="b-2">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="b-2">
+          <div class="ans-value word-target">put up with</div>
+          <div class="ans-sub-en word-target">"Tolerate" matches "put up with".</div>
+          <div class="ans-sub-ar">كلمة tolerate (يتحمل) تقابل الفعل الثلاثي put up with.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">3.</span>
+            <span class="word-target">I have to finish my big report. Can we ______________________ (postpone) our meeting for tonight?</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="b-3">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="b-3">
+          <div class="ans-value word-target">put off</div>
+          <div class="ans-sub-en word-target">"Postpone" means "put off".</div>
+          <div class="ans-sub-ar">كلمة postpone (يؤجل) تعني put off.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">4.</span>
+            <span class="word-target">Samuel wants to lose weight. He ought to ______________________ (begin) a sport like jogging. He should also ______________________ (stop) eating sweets.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="b-4">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="b-4">
+          <div class="ans-value word-target">take up / give up</div>
+          <div class="ans-sub-en word-target">First blank: "take up" (begin); second blank: "give up" (stop).</div>
+          <div class="ans-sub-ar">الفراغ الأول: take up (يبدأ ممارسة)، والفراغ الثاني: give up (يتوقف عن / يقلع عن).</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">5.</span>
+            <span class="word-target">I have a new person who shares my apartment. Unfortunately we ______________________ (not have a good relationship). I have to ______________________ (accept) his messy ways.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="b-5">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="b-5">
+          <div class="ans-value word-target">don't get along / put up with</div>
+          <div class="ans-sub-en word-target">First blank: "don't get along"; second blank: "put up with".</div>
+          <div class="ans-sub-ar">الفراغ الأول: don't get along (لا ننسجم)، والفراغ الثاني: put up with (أتحمل).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCISE C -->
+    <section class="card-block scroll-anchor" id="sec-ex-c">
+      <div class="card-top">
+        <h2 class="card-title word-target">C. Give advice. What would you say in the following situations? Share advice with a partner.</h2>
+        <span class="page-chip">Page 85</span>
+      </div>
+
+      <div class="q-card is-example">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="ex-tag">EXAMPLE</span>
+            <span class="word-target">A friend is going to travel by car in a foreign country.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="c-ex">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="c-ex">
+          <div class="ans-value word-target">You ought to take a good road map. / You'd better make sure to learn the meanings of signs.</div>
+          <div class="ans-sub-en word-target">Model advice from page 85 using "ought to" and "had better".</div>
+          <div class="ans-sub-ar">إجابة نموذجية من الكتاب باستخدام ought to و had better.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">1.</span>
+            <span class="word-target">A friend is looking for a hobby. Where can he go to find out more about hobbies?</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="c-1">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="c-1">
+          <div class="ans-value word-target">You could search online or ask at a local community center. / You should try a few different activities first.</div>
+          <div class="ans-sub-en word-target">Helpful suggestions using "could" and "should".</div>
+          <div class="ans-sub-ar">اقتراحات مناسبة باستخدام could أو should لاستكشاف هواية جديدة.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">2.</span>
+            <span class="word-target">A friend is trying to give up smoking.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="c-2">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="c-2">
+          <div class="ans-value word-target">You'd better stay away from places where people smoke. / You ought to talk to a doctor for support.</div>
+          <div class="ans-sub-en word-target">Strong advice using "had better" and "ought to".</div>
+          <div class="ans-sub-ar">نصيحة قوية باستخدام had better أو ought to للإقلاع عن التدخين.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">3.</span>
+            <span class="word-target">A friend wants to lose weight.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="c-3">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="c-3">
+          <div class="ans-value word-target">You should exercise regularly and eat healthy food. / You'd better cut down on sugary drinks.</div>
+          <div class="ans-sub-en word-target">Advice on exercise and healthy eating.</div>
+          <div class="ans-sub-ar">نصيحة بممارسة الرياضة وتناول طعام صحي وتقليل المشروبات السكرية.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">4.</span>
+            <span class="word-target">A friend has very low self-esteem.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="c-4">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="c-4">
+          <div class="ans-value word-target">You should focus on your strengths and achievements. / You might talk to a counselor or trusted friend.</div>
+          <div class="ans-sub-en word-target">Encouraging advice using "should" and "might".</div>
+          <div class="ans-sub-ar">نصيحة تشجيعية بالتركيز على نقاط القوة والإنجازات.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">5.</span>
+            <span class="word-target">A friend is feeling down and depressed.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="c-5">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="c-5">
+          <div class="ans-value word-target">You should talk to someone you trust and get some fresh air. / You could go for a walk with me.</div>
+          <div class="ans-sub-en word-target">Supportive advice using "should" and "could".</div>
+          <div class="ans-sub-ar">نصيحة داعمة بالتحدث مع شخص موثوق والخروج للهواء الطلق أو المشي.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCISE D -->
+    <section class="card-block scroll-anchor" id="sec-ex-d">
+      <div class="card-top">
+        <h2 class="card-title word-target">D. Write sentences using had better.</h2>
+        <span class="page-chip">Page 85</span>
+      </div>
+
+      <div class="q-card is-example">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="ex-tag">EXAMPLE</span>
+            <span class="word-target">Laura has been sick for a couple of days. It's time she saw a doctor.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="d-ex">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="d-ex">
+          <div class="ans-value word-target">She'd better see a doctor.</div>
+          <div class="ans-sub-en word-target">"She" + "'d better" + base verb "see".</div>
+          <div class="ans-sub-ar">الفاعل she يتبعه 'd better ثم الفعل المجرد see.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">1.</span>
+            <span class="word-target">It's getting late. It's time you went home.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="d-1">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="d-1">
+          <div class="ans-value word-target">You'd better go home.</div>
+          <div class="ans-sub-en word-target">"You" + "'d better" + base verb "go".</div>
+          <div class="ans-sub-ar">الإجابة الصحيحة: You'd better go home.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">2.</span>
+            <span class="word-target">I haven't had a vacation for a long time. It's time I took one.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="d-2">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="d-2">
+          <div class="ans-value word-target">I'd better take a vacation.</div>
+          <div class="ans-sub-en word-target">"I" + "'d better" + base verb "take".</div>
+          <div class="ans-sub-ar">الإجابة الصحيحة: I'd better take a vacation.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">3.</span>
+            <span class="word-target">The kids have been playing all day. It's time they went to bed.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="d-3">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="d-3">
+          <div class="ans-value word-target">They'd better go to bed.</div>
+          <div class="ans-sub-en word-target">"They" + "'d better" + base verb "go".</div>
+          <div class="ans-sub-ar">الإجابة الصحيحة: They'd better go to bed.</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-top-flex">
+          <div class="q-text">
+            <span class="q-index">4.</span>
+            <span class="word-target">Our car is really falling apart. It's time we bought a new one.</span>
+          </div>
+          <button type="button" class="show-ans-btn" data-ans="d-4">اضغط هنا لاظهار الجواب</button>
+        </div>
+        <div class="ans-drawer" id="d-4">
+          <div class="ans-value word-target">We'd better buy a new car.</div>
+          <div class="ans-sub-en word-target">"We" + "'d better" + base verb "buy".</div>
+          <div class="ans-sub-ar">الإجابة الصحيحة: We'd better buy a new car.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASSROOM COMPETITION SECTION -->
+    <section class="comp-section scroll-anchor" id="sec-competition">
+      <div class="card-top">
+        <h2 class="card-title">Classroom Competition - المسابقة التفاعلية (وضع الفصل)</h2>
+        <span class="page-chip">Team A vs. Team B</span>
+      </div>
+
+      <div class="teams-row">
+        <div class="team-panel a">
+          <input type="text" id="teamAInput" class="team-input" value="Team A (الفريق الأول)" aria-label="Team A Name" />
+          <button type="button" class="team-select-btn active-team" id="selectTeamABtn">Answering Now | الدور الحالي</button>
+          <div class="team-score" id="scoreAVal">0</div>
+          <div class="score-btns">
+            <button type="button" class="pt-btn add" id="plusA">+2</button>
+            <button type="button" class="pt-btn sub" id="minusA">-1</button>
+          </div>
+        </div>
+
+        <div class="team-panel b">
+          <input type="text" id="teamBInput" class="team-input" value="Team B (الفريق الثاني)" aria-label="Team B Name" />
+          <button type="button" class="team-select-btn" id="selectTeamBBtn">Select Team B | اختيار الفريق</button>
+          <div class="team-score" id="scoreBVal">0</div>
+          <div class="score-btns">
+            <button type="button" class="pt-btn add" id="plusB">+2</button>
+            <button type="button" class="pt-btn sub" id="minusB">-1</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="arena-box">
+        <div class="arena-meta">
+          <span class="arena-badge" id="arenaNum">Question 1 of 11</span>
+          <span class="active-turn-badge" id="activeTurnLabel">Active Team: Team A</span>
+          <span class="page-chip" id="arenaTopic">Modals: Advice</span>
+          <label class="audio-check" style="color:#1e293b;">
+            <input type="checkbox" id="soundToggle" checked />
+            <span>Sound Effects</span>
+          </label>
+        </div>
+
+        <div class="arena-q" id="arenaQuestion">Loading question...</div>
+
+        <div class="mcq-grid" id="mcqOptionsGrid" role="group" aria-label="Four answer options"></div>
+
+        <div class="arena-controls">
+          <button type="button" class="show-ans-btn" id="arenaRevealBtn">اضغط هنا لاظهار الجواب</button>
+          <button type="button" class="next-btn" id="arenaPrevBtn">Previous | السابق</button>
+          <button type="button" class="next-btn" id="arenaNextBtn">Next Question | السؤال التالي</button>
+          <button type="button" class="reset-match-btn" id="resetMatchBtn">Reset Match | إعادة المسابقة</button>
+        </div>
+
+        <div class="arena-ans" id="arenaAnsBox">
+          <div class="feedback-line" id="arenaFeedback"></div>
+          <div class="ans-value" id="arenaAnsEn"></div>
+          <div class="ans-sub-ar" id="arenaAnsAr"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      try {
+        /* -----------------------------------------------------------------
+           1. ARABIC WORD DICTIONARY
+           ----------------------------------------------------------------- */
+        var DICT = {
+          'a': { ar: 'أداة نكرة (واحد / واحدة)', pos: 'article', note: 'Used before singular countable nouns.' },
+          'about': { ar: 'عن / حول', pos: 'preposition', note: 'Indicates topic or approximate amount.' },
+          'accept': { ar: 'يقبل', pos: 'verb', note: 'Agree to receive or tolerate.' },
+          'achievements': { ar: 'إنجازات', pos: 'noun', note: 'Things achieved with effort.' },
+          'activities': { ar: 'أنشطة', pos: 'noun', note: 'Things people do for fun or learning.' },
+          'advice': { ar: 'نصيحة', pos: 'noun', note: 'A suggestion about what to do.' },
+          'after': { ar: 'بعد', pos: 'preposition', note: 'Following in time or order.' },
+          'air': { ar: 'هواء', pos: 'noun', note: '"Fresh air" means outdoor air.' },
+          'all': { ar: 'كل / جميع', pos: 'determiner', note: 'The whole amount or group.' },
+          'along': { ar: 'معا / بانسجام', pos: 'particle', note: 'Used in "get along with".' },
+          'an': { ar: 'أداة نكرة', pos: 'article', note: 'Used before vowel sounds.' },
+          'and': { ar: 'و', pos: 'conjunction', note: 'Connects words or clauses.' },
+          'apartment': { ar: 'شقة سكنية', pos: 'noun', note: 'Home inside a building.' },
+          'ask': { ar: 'يسأل / يطلب', pos: 'verb', note: 'Ask a question or request help.' },
+          'at': { ar: 'في / عند', pos: 'preposition', note: 'Indicates location or place.' },
+          'away': { ar: 'بعيدا / جانبا', pos: 'particle', note: 'Used in "throw away" and "put away".' },
+          'bad': { ar: 'سيئ', pos: 'adjective', note: 'Not good or favorable.' },
+          'be': { ar: 'يكون', pos: 'verb', note: 'Base form of am / is / are.' },
+          'bed': { ar: 'سرير / النوم', pos: 'noun', note: '"Go to bed" means go to sleep.' },
+          'been': { ar: 'كان (تصريف ثالث)', pos: 'verb', note: 'Past participle of "be".' },
+          'begin': { ar: 'يبدأ', pos: 'verb', note: 'Synonym for "take up".' },
+          'better': { ar: 'أفضل', pos: 'adjective', note: 'Used in "had better" for advice.' },
+          'between': { ar: 'بين', pos: 'preposition', note: 'In the space separating two things.' },
+          'big': { ar: 'كبير / مهم', pos: 'adjective', note: 'Large in size or importance.' },
+          'book': { ar: 'كتاب', pos: 'noun', note: 'Reading material.' },
+          'bought': { ar: 'اشترى (ماضي buy)', pos: 'verb', note: 'Past tense of "buy".' },
+          'boss': { ar: 'مدير / رب العمل', pos: 'noun', note: 'Person in charge at work.' },
+          'by': { ar: 'بواسطة / عن طريق', pos: 'preposition', note: 'Indicates method of travel.' },
+          'can': { ar: 'يستطيع / يمكن', pos: 'modal', note: 'Expresses ability or possibility.' },
+          'car': { ar: 'سيارة', pos: 'noun', note: 'Road vehicle with four wheels.' },
+          'center': { ar: 'مركز', pos: 'noun', note: 'Place for community activities.' },
+          'closet': { ar: 'خزانة ملابس', pos: 'noun', note: 'Cupboard or small room for clothes.' },
+          'clothes': { ar: 'ملابس', pos: 'noun', note: 'Items worn on the body.' },
+          'committee': { ar: 'لجنة', pos: 'noun', note: 'Group of people with a role.' },
+          'community': { ar: 'مجتمع / حي', pos: 'noun', note: 'People living in the same area.' },
+          'complete': { ar: 'أكمل / كامل', pos: 'verb', note: 'Finish or fill in.' },
+          'computer': { ar: 'حاسوب / كمبيوتر', pos: 'noun', note: 'Electronic computer.' },
+          'could': { ar: 'يمكن أن / قد', pos: 'modal', note: 'Less strong advice or possibility.' },
+          'counselor': { ar: 'مرشد / مستشار', pos: 'noun', note: 'Person who gives guidance.' },
+          'country': { ar: 'دولة / بلد', pos: 'noun', note: 'A nation.' },
+          'couple': { ar: 'اثنان / زوج من', pos: 'noun', note: '"A couple of days" = two or a few days.' },
+          'cut': { ar: 'يقطع / يقص', pos: 'verb', note: 'Base and past form are "cut".' },
+          'day': { ar: 'يوم', pos: 'noun', note: 'A day.' },
+          'depressed': { ar: 'مكتئب / حزين جدا', pos: 'adjective', note: 'Feeling very low or sad.' },
+          'different': { ar: 'مختلف', pos: 'adjective', note: 'Not the same.' },
+          'difficult': { ar: 'صعب', pos: 'adjective', note: 'Hard to deal with.' },
+          'discard': { ar: 'يتخلص من / يرمي', pos: 'verb', note: 'Means "throw away".' },
+          'do': { ar: 'يفعل / يمارس', pos: 'verb', note: 'Perform an action.' },
+          'doctor': { ar: 'طبيب', pos: 'noun', note: 'Medical doctor.' },
+          'doing': { ar: 'فعل / ممارسة', pos: 'verb', note: 'Present participle of "do".' },
+          'down': { ar: 'أسفل / محبط', pos: 'particle', note: 'Used in "turn down" or "feeling down".' },
+          'drinks': { ar: 'مشروبات', pos: 'noun', note: 'Beverages.' },
+          'eating': { ar: 'أكل / تناول الطعام', pos: 'verb', note: 'Present participle of "eat".' },
+          'every': { ar: 'كل', pos: 'determiner', note: 'Each one.' },
+          'exercise': { ar: 'يتمرن / تمرين رياضي', pos: 'verb / noun', note: 'Physical workout.' },
+          'falling': { ar: 'يسقط / يتفكك', pos: 'verb', note: '"Falling apart" = breaking down.' },
+          'fatima': { ar: 'فاطمة', pos: 'proper noun', note: 'Name in the textbook example.' },
+          'feeling': { ar: 'شعور / يشعر', pos: 'verb', note: '"Feeling down" = feeling sad.' },
+          'fill': { ar: 'يملأ / يعبئ', pos: 'verb', note: 'Used in "fill out".' },
+          'finished': { ar: 'أنهى', pos: 'verb', note: 'Completed.' },
+          'first': { ar: 'أولا / الأول', pos: 'adverb', note: 'Before others.' },
+          'focus': { ar: 'يركز', pos: 'verb', note: 'Pay attention to.' },
+          'for': { ar: 'لـ / من أجل / لمدة', pos: 'preposition', note: 'Shows purpose or reason.' },
+          'foreign': { ar: 'أجنبي', pos: 'adjective', note: 'From another country.' },
+          'form': { ar: 'نموذج / استمارة', pos: 'noun', note: 'Document to fill out.' },
+          'fresh': { ar: 'منعش / نقي', pos: 'adjective', note: 'Clean and cool.' },
+          'friend': { ar: 'صديق', pos: 'noun', note: 'A friend.' },
+          'friendly': { ar: 'ودود', pos: 'adjective', note: 'Kind and easy to talk to.' },
+          'gave': { ar: 'أعطى / أقلع (ماضي give)', pos: 'verb', note: 'Past tense of "give".' },
+          'get': { ar: 'يحصل / يصبح / ينسجم', pos: 'verb', note: 'Used in "get along with".' },
+          'getting': { ar: 'يصبح / يقترب من', pos: 'verb', note: '"Getting late" = becoming late.' },
+          'give': { ar: 'يعطي / يتخلى عن', pos: 'verb', note: 'Used in "give up".' },
+          'go': { ar: 'يذهب', pos: 'verb', note: 'Move to a place.' },
+          'going': { ar: 'ذاهب / سوف', pos: 'verb', note: '"Going to" indicates plan/future.' },
+          'good': { ar: 'جيد', pos: 'adjective', note: 'Positive or helpful.' },
+          'had': { ar: 'أداة نصيحة / كان لديه', pos: 'verb', note: 'Used in "had better".' },
+          'hair': { ar: 'شعر', pos: 'noun', note: 'Uncountable noun in English.' },
+          'have': { ar: 'يملك / يجب أن', pos: 'verb', note: '"Have to" expresses necessity.' },
+          'haven\'t': { ar: 'لم أفعل / لم يكن لدي', pos: 'contraction', note: 'Short for "have not".' },
+          'he': { ar: 'هو', pos: 'pronoun', note: 'Subject pronoun for a male.' },
+          'health': { ar: 'صحة', pos: 'noun', note: 'Physical well-being.' },
+          'healthy': { ar: 'صحي', pos: 'adjective', note: 'Good for health.' },
+          'help': { ar: 'مساعدة / يساعد', pos: 'noun / verb', note: 'Assistance.' },
+          'his': { ar: 'له / خاصته', pos: 'determiner', note: 'Possessive form of "he".' },
+          'hobby': { ar: 'هواية', pos: 'noun', note: 'Regular leisure activity.' },
+          'hobbies': { ar: 'هوايات', pos: 'noun', note: 'Plural of "hobby".' },
+          'home': { ar: 'منزل / بيت', pos: 'noun / adverb', note: 'Place where one lives.' },
+          'i': { ar: 'أنا', pos: 'pronoun', note: 'First-person subject pronoun.' },
+          'i\'m': { ar: 'أنا (اختصار I am)', pos: 'contraction', note: 'Short for "I am".' },
+          'i\'d': { ar: 'من الأفضل لي (اختصار)', pos: 'contraction', note: 'Short for "I had".' },
+          'in': { ar: 'في / داخل', pos: 'preposition', note: 'Inside.' },
+          'is': { ar: 'يكون', pos: 'verb', note: 'Singular present of "be".' },
+          'it': { ar: 'هو / هي (لغير العاقل)', pos: 'pronoun', note: 'Singular pronoun for things.' },
+          'it\'s': { ar: 'إنه / إنها (اختصار It is)', pos: 'contraction', note: 'Short for "It is".' },
+          'jogging': { ar: 'الركض الخفيف / الهرولة', pos: 'noun', note: 'Gentle running.' },
+          'karate': { ar: 'الكاراتيه', pos: 'noun', note: 'Martial art.' },
+          'kids': { ar: 'أطفال', pos: 'noun', note: 'Children.' },
+          'late': { ar: 'متأخر', pos: 'adjective', note: 'After the usual time.' },
+          'laura': { ar: 'لورا', pos: 'proper noun', note: 'Name in Exercise D.' },
+          'learn': { ar: 'يتعلم', pos: 'verb', note: 'Gain knowledge or skill.' },
+          'library': { ar: 'مكتبة', pos: 'noun', note: 'Place with books.' },
+          'like': { ar: 'مثل / يحب', pos: 'preposition / verb', note: 'Similar to, or enjoy.' },
+          'local': { ar: 'محلي', pos: 'adjective', note: 'Nearby.' },
+          'locker': { ar: 'خزانة صغيرة مقفلة', pos: 'noun', note: 'Small storage cabinet.' },
+          'long': { ar: 'طويل', pos: 'adjective', note: 'Great length or time.' },
+          'looking': { ar: 'يبحث / ينظر', pos: 'verb', note: '"Looking for" = searching for.' },
+          'lose': { ar: 'يفقد / يخسر', pos: 'verb', note: '"Lose weight".' },
+          'loud': { ar: 'عال / مرتفع الصوت', pos: 'adjective', note: 'Noisy.' },
+          'low': { ar: 'منخفض / ضعيف', pos: 'adjective', note: 'Below normal.' },
+          'magazines': { ar: 'مجلات', pos: 'noun', note: 'Plural of "magazine".' },
+          'make': { ar: 'يصنع / يجعل / يتأكد', pos: 'verb', note: '"Make sure" = be certain.' },
+          'map': { ar: 'خريطة', pos: 'noun', note: 'Road or area map.' },
+          'meanings': { ar: 'معان / دلالات', pos: 'noun', note: 'Plural of "meaning".' },
+          'medicine': { ar: 'دواء', pos: 'noun', note: 'Medication.' },
+          'meeting': { ar: 'اجتماع', pos: 'noun', note: 'Gathering.' },
+          'messy': { ar: 'فوضوي / غير مرتب', pos: 'adjective', note: 'Untidy.' },
+          'might': { ar: 'ربما / قد', pos: 'modal', note: 'Less strong advice or possibility.' },
+          'more': { ar: 'أكثر', pos: 'determiner', note: 'Greater amount.' },
+          'my': { ar: 'لي / خاصتي', pos: 'determiner', note: 'Possessive of "I".' },
+          'need': { ar: 'يحتاج', pos: 'verb', note: 'Require.' },
+          'new': { ar: 'جديد', pos: 'adjective', note: 'Not old.' },
+          'next': { ar: 'القادم / التالي', pos: 'adjective', note: 'Following.' },
+          'night': { ar: 'ليل / مساء', pos: 'noun', note: 'Nighttime.' },
+          'not': { ar: 'لا / ليس', pos: 'adverb', note: 'Negative marker.' },
+          'nouns': { ar: 'أسماء', pos: 'noun', note: 'Plural of "noun".' },
+          'of': { ar: 'من / لـ', pos: 'preposition', note: 'Shows relation or part.' },
+          'off': { ar: 'بعيدا / مؤجل / متوقف', pos: 'particle', note: 'Used in "put off", "take off", "turn off".' },
+          'old': { ar: 'قديم', pos: 'adjective', note: 'Not new.' },
+          'one': { ar: 'واحد / شيء ما', pos: 'pronoun', note: 'Replaces a singular noun.' },
+          'or': { ar: 'أو', pos: 'conjunction', note: 'Alternative.' },
+          'ought': { ar: 'ينبغي / يجب (مع to)', pos: 'modal', note: '"Ought to" is stronger than "should".' },
+          'our': { ar: 'لنا / خاصتنا', pos: 'determiner', note: 'Possessive of "we".' },
+          'out': { ar: 'خارج / بالكامل', pos: 'particle', note: 'Used in "fill out".' },
+          'parentheses': { ar: 'قوسان ( )', pos: 'noun', note: 'Round brackets.' },
+          'particle': { ar: 'أداة / ظرف متصل بالفعل', pos: 'noun', note: 'Adverbial particle in phrasal verbs.' },
+          'passport': { ar: 'جواز سفر', pos: 'noun', note: 'Travel document.' },
+          'person': { ar: 'شخص', pos: 'noun', note: 'Individual.' },
+          'photo': { ar: 'صورة فوتوغرافية', pos: 'noun', note: 'Photograph.' },
+          'playing': { ar: 'يلعب / لعب', pos: 'verb', note: 'Present participle of "play".' },
+          'please': { ar: 'من فضلك', pos: 'adverb', note: 'Polite request.' },
+          'postpone': { ar: 'يؤجل', pos: 'verb', note: 'Means "put off".' },
+          'preposition': { ar: 'حرف جر', pos: 'noun', note: 'Preposition.' },
+          'pronoun': { ar: 'ضمير', pos: 'noun', note: 'Replaces a noun.' },
+          'pronouns': { ar: 'ضمائر', pos: 'noun', note: 'Plural of "pronoun".' },
+          'proposal': { ar: 'مقترح / عرض', pos: 'noun', note: 'Plan or offer.' },
+          'put': { ar: 'يضع', pos: 'verb', note: 'Used in "put off" and "put up with".' },
+          'reading': { ar: 'قراءة', pos: 'verb', note: 'Present participle of "read".' },
+          'really': { ar: 'حقا / جدا', pos: 'adverb', note: 'Emphasizes meaning.' },
+          'reasons': { ar: 'أسباب', pos: 'noun', note: 'Plural of "reason".' },
+          'received': { ar: 'استلم / تلقى', pos: 'verb', note: 'Past tense of "receive".' },
+          'refuse': { ar: 'يرفض', pos: 'verb', note: 'Means "turn down".' },
+          'report': { ar: 'تقرير', pos: 'noun', note: 'Written or spoken report.' },
+          'road': { ar: 'طريق', pos: 'noun', note: 'Way for vehicles.' },
+          'saw': { ar: 'رأى (ماضي see)', pos: 'verb', note: 'Past tense of "see".' },
+          'say': { ar: 'يقول', pos: 'verb', note: 'Speak words.' },
+          'see': { ar: 'يرى / يراجع (طبيبا)', pos: 'verb', note: '"See a doctor" = visit a doctor.' },
+          'self-esteem': { ar: 'تقدير الذات / الثقة بالنفس', pos: 'noun', note: 'Confidence in oneself.' },
+          'share': { ar: 'يشارك', pos: 'verb', note: 'Share with others.' },
+          'shares': { ar: 'يشارك', pos: 'verb', note: 'Third-person singular of "share".' },
+          'she': { ar: 'هي', pos: 'pronoun', note: 'Subject pronoun for a female.' },
+          'she\'d': { ar: 'من الأفضل لها (اختصار)', pos: 'contraction', note: 'Short for "She had".' },
+          'should': { ar: 'ينبغي / يجب (للنصيحة)', pos: 'modal', note: 'Used for advice.' },
+          'shouldn\'t': { ar: 'لا ينبغي أن', pos: 'modal', note: 'Short for "should not".' },
+          'sick': { ar: 'مريض', pos: 'adjective', note: 'Ill.' },
+          'signs': { ar: 'لافتات / إشارات', pos: 'noun', note: 'Road or warning signs.' },
+          'smoking': { ar: 'التدخين', pos: 'noun', note: 'Smoking.' },
+          'sneakers': { ar: 'أحذية رياضية', pos: 'noun', note: 'Athletic shoes.' },
+          'so': { ar: 'لذلك / لذا', pos: 'conjunction', note: 'Shows result.' },
+          'someone': { ar: 'شخص ما', pos: 'pronoun', note: 'Unspecified person.' },
+          'something': { ar: 'شيء ما', pos: 'pronoun', note: 'Unspecified thing.' },
+          'sport': { ar: 'رياضة', pos: 'noun', note: 'Physical sport.' },
+          'stay': { ar: 'يبقى / يمكث', pos: 'verb', note: 'Remain.' },
+          'stop': { ar: 'يتوقف / يوقف', pos: 'verb', note: 'Cease.' },
+          'stronger': { ar: 'أقوى', pos: 'adjective', note: 'Comparative of "strong".' },
+          'substitute': { ar: 'يستبدل', pos: 'verb', note: 'Replace with another.' },
+          'sweets': { ar: 'حلويات', pos: 'noun', note: 'Sweet treats.' },
+          'take': { ar: 'يأخذ / يتخذ', pos: 'verb', note: 'Used in "take up" and "take back".' },
+          'taken': { ar: 'مأخوذ', pos: 'verb', note: 'Past participle of "take".' },
+          'talk': { ar: 'يتحدث', pos: 'verb', note: 'Speak.' },
+          'that\'s': { ar: 'ذلك هو (اختصار That is)', pos: 'contraction', note: 'Short for "That is".' },
+          'the': { ar: 'الـ (أداة تعريف)', pos: 'article', note: 'Definite article.' },
+          'them': { ar: 'هم / إياهم (ضمير مفعول جمع)', pos: 'pronoun', note: 'Plural object pronoun.' },
+          'they': { ar: 'هم', pos: 'pronoun', note: 'Plural subject pronoun.' },
+          'they\'d': { ar: 'من الأفضل لهم (اختصار)', pos: 'contraction', note: 'Short for "They had".' },
+          'threw': { ar: 'رمى / ألقى (ماضي throw)', pos: 'verb', note: 'Past tense of "throw".' },
+          'throw': { ar: 'يرمي / يلقي', pos: 'verb', note: 'Used in "throw away".' },
+          'time': { ar: 'وقت', pos: 'noun', note: 'Time.' },
+          'to': { ar: 'إلى / لـ', pos: 'preposition', note: 'Direction or infinitive.' },
+          'tolerate': { ar: 'يتحمل / يصبر على', pos: 'verb', note: 'Means "put up with".' },
+          'tonight': { ar: 'الليلة', pos: 'adverb', note: 'This night.' },
+          'too': { ar: 'جدا (أكثر من اللازم)', pos: 'adverb', note: 'Excessively.' },
+          'took': { ar: 'أخذ (ماضي take)', pos: 'verb', note: 'Past tense of "take".' },
+          'travel': { ar: 'يسافر / سفر', pos: 'verb', note: 'Trip or journey.' },
+          'turn': { ar: 'يدير / يرفض / يطفئ', pos: 'verb', note: 'Used in "turn down" and "turn off".' },
+          'turned': { ar: 'رفض / أدار (ماضي turn)', pos: 'verb', note: 'Past tense of "turn".' },
+          'two-word': { ar: 'من كلمتين', pos: 'adjective', note: 'Verb + particle.' },
+          'three-word': { ar: 'من ثلاث كلمات', pos: 'adjective', note: 'Verb + particle + preposition.' },
+          'unfortunately': { ar: 'لسوء الحظ', pos: 'adverb', note: 'Unfortunate fact.' },
+          'until': { ar: 'حتى / إلى أن', pos: 'preposition', note: 'Up to a time.' },
+          'up': { ar: 'أعلى / متوقف', pos: 'particle', note: 'Used in "give up", "take up", "put up with".' },
+          'use': { ar: 'يستخدم / يستعمل', pos: 'verb', note: 'Apply.' },
+          'used': { ar: 'مستخدم', pos: 'verb', note: 'Past of "use".' },
+          'using': { ar: 'استخدام', pos: 'verb', note: 'Present participle of "use".' },
+          'vacation': { ar: 'إجازة / عطلة', pos: 'noun', note: 'Holiday or break.' },
+          'verb': { ar: 'فعل', pos: 'noun', note: 'Action or state word.' },
+          'verbs': { ar: 'أفعال', pos: 'noun', note: 'Plural of "verb".' },
+          'very': { ar: 'جدا', pos: 'adverb', note: 'High degree.' },
+          'voices': { ar: 'أصوات', pos: 'noun', note: 'Plural of "voice".' },
+          'wants': { ar: 'يريد', pos: 'verb', note: 'Desires.' },
+          'was': { ar: 'كان', pos: 'verb', note: 'Past singular of "be".' },
+          'ways': { ar: 'طرق / طباع', pos: 'noun', note: 'Habits or manners.' },
+          'we': { ar: 'نحن', pos: 'pronoun', note: 'First-person plural subject.' },
+          'we\'d': { ar: 'من الأفضل لنا (اختصار)', pos: 'contraction', note: 'Short for "We had".' },
+          'week': { ar: 'أسبوع', pos: 'noun', note: 'Seven days.' },
+          'weight': { ar: 'وزن', pos: 'noun', note: 'Body weight.' },
+          'well': { ar: 'جيدا', pos: 'adverb', note: 'In a good way.' },
+          'went': { ar: 'ذهب (ماضي go)', pos: 'verb', note: 'Past tense of "go".' },
+          'were': { ar: 'كانوا / كنا', pos: 'verb', note: 'Past plural of "be".' },
+          'what': { ar: 'ماذا / ما', pos: 'pronoun', note: 'Question word.' },
+          'when': { ar: 'عندما / متى', pos: 'conjunction', note: 'Time.' },
+          'where': { ar: 'أين', pos: 'adverb', note: 'Place.' },
+          'who': { ar: 'الذي / من', pos: 'pronoun', note: 'Person.' },
+          'why': { ar: 'لماذا', pos: 'adverb', note: 'Reason.' },
+          'with': { ar: 'مع / بـ', pos: 'preposition', note: 'Accompanied by.' },
+          'words': { ar: 'كلمات', pos: 'noun', note: 'Plural of "word".' },
+          'would': { ar: 'سوف / قد', pos: 'modal', note: 'Conditional/polite modal.' },
+          'you': { ar: 'أنت / أنتم / أنتِ', pos: 'pronoun', note: 'Second-person pronoun.' },
+          'you\'d': { ar: 'من الأفضل لك (اختصار)', pos: 'contraction', note: 'Short for "You had".' },
+          'your': { ar: 'لك / خاصتك', pos: 'determiner', note: 'Possessive of "you".' }
+        };
+
+        function findWordEntry(raw) {
+          var key = String(raw || '')
+            .toLowerCase()
+            .replace(/^[“"‘'()[\].,!?;:]+|[“"‘'()[\].,!?;:]+$/g, '');
+          if (!key) return null;
+          if (DICT[key]) return { word: key, item: DICT[key] };
+
+          var alt = [];
+          if (key.endsWith("'s")) alt.push(key.slice(0, -2));
+          if (key.endsWith('s') && key.length > 3) alt.push(key.slice(0, -1));
+          if (key.endsWith('es') && key.length > 4) alt.push(key.slice(0, -2));
+          if (key.endsWith('ies') && key.length > 4) alt.push(key.slice(0, -3) + 'y');
+          if (key.endsWith('ed') && key.length > 4) {
+            alt.push(key.slice(0, -2));
+            alt.push(key.slice(0, -1));
+          }
+          if (key.endsWith('ing') && key.length > 5) {
+            alt.push(key.slice(0, -3));
+            alt.push(key.slice(0, -3) + 'e');
+          }
+
+          for (var i = 0; i < alt.length; i++) {
+            if (DICT[alt[i]]) return { word: key, item: DICT[alt[i]] };
+          }
+
+          return {
+            word: key,
+            item: {
+              ar: 'كلمة في سياق الدرس',
+              pos: 'word',
+              note: 'Tap any word in the lesson to check its meaning in context.'
+            }
+          };
+        }
+
+        /* -----------------------------------------------------------------
+           2. POSITION POPOVER DIRECTLY BESIDE CLICKED/TAPPED WORD
+           ----------------------------------------------------------------- */
+        var popover = document.getElementById('wordPopover');
+        var popoverEn = document.getElementById('popoverEn');
+        var popoverPos = document.getElementById('popoverPos');
+        var popoverAr = document.getElementById('popoverAr');
+        var popoverNote = document.getElementById('popoverNote');
+        var popoverClose = document.getElementById('popoverClose');
+        var currentTok = null;
+
+        function positionPopoverNearElement(el) {
+          var rect = el.getBoundingClientRect();
+          popover.classList.add('visible');
+
+          var popW = popover.offsetWidth || 280;
+          var popH = popover.offsetHeight || 110;
+          var gap = 8;
+          var pad = 12;
+
+          // Place to the right if space allows, otherwise to the left, clamped inside viewport
+          var left = rect.right + gap;
+          if (left + popW > window.innerWidth - pad) {
+            left = rect.left - popW - gap;
+          }
+          if (left < pad) {
+            left = Math.max(pad, Math.min(rect.left, window.innerWidth - popW - pad));
+          }
+
+          // Align vertically right alongside the clicked word
+          var top = rect.top;
+          if (top + popH > window.innerHeight - pad) {
+            top = rect.bottom - popH;
+          }
+          if (top < pad) {
+            top = pad;
+          }
+
+          popover.style.left = Math.round(left) + 'px';
+          popover.style.top = Math.round(top) + 'px';
+        }
+
+        function showWordPopover(tokEl, rawText) {
+          var found = findWordEntry(rawText);
+          if (!found) return;
+
+          if (currentTok) {
+            currentTok.classList.remove('active-tok');
+          }
+          tokEl.classList.add('active-tok');
+          currentTok = tokEl;
+
+          popoverEn.textContent = found.word;
+          popoverPos.textContent = found.item.pos;
+          popoverAr.textContent = found.item.ar;
+          popoverNote.textContent = found.item.note;
+
+          positionPopoverNearElement(tokEl);
+        }
+
+        function hideWordPopover() {
+          popover.classList.remove('visible');
+          if (currentTok) {
+            currentTok.classList.remove('active-tok');
+            currentTok = null;
+          }
+        }
+
+        popoverClose.addEventListener('click', function (e) {
+          e.stopPropagation();
+          hideWordPopover();
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!popover.classList.contains('visible')) return;
+          if (popover.contains(e.target)) return;
+          if (e.target && e.target.classList && e.target.classList.contains('w-tok')) return;
+          hideWordPopover();
+        });
+
+        window.addEventListener('scroll', function () {
+          if (popover.classList.contains('visible') && currentTok) {
+            positionPopoverNearElement(currentTok);
+          }
+        }, { passive: true });
+
+        window.addEventListener('resize', function () {
+          if (popover.classList.contains('visible') && currentTok) {
+            positionPopoverNearElement(currentTok);
+          }
+        });
+
+        // Tokenize words in .word-target elements
+        document.querySelectorAll('.word-target').forEach(function (el) {
+          var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+          var nodes = [];
+          var n;
+          while ((n = walker.nextNode())) {
+            if (n.nodeValue && n.nodeValue.trim().length > 0) {
+              nodes.push(n);
+            }
+          }
+          nodes.forEach(function (textNode) {
+            var pieces = textNode.nodeValue.split(/(\s+)/);
+            var frag = document.createDocumentFragment();
+            pieces.forEach(function (piece) {
+              if (!piece) return;
+              if (/^\s+$/.test(piece)) {
+                frag.appendChild(document.createTextNode(piece));
+              } else {
+                var span = document.createElement('span');
+                span.className = 'w-tok';
+                span.textContent = piece;
+                span.addEventListener('click', function (ev) {
+                  ev.stopPropagation();
+                  showWordPopover(span, piece);
+                });
+                frag.appendChild(span);
+              }
+            });
+            if (textNode.parentNode) {
+              textNode.parentNode.replaceChild(frag, textNode);
+            }
+          });
+        });
+
+        /* -----------------------------------------------------------------
+           3. ENGLISH / ARABIC EXPLANATION TOGGLE
+           ----------------------------------------------------------------- */
+        var arMode = false;
+        var langSwitchBtn = document.getElementById('langSwitchBtn');
+        var langSwitchLabel = document.getElementById('langSwitchLabel');
+
+        function applyExplanationLanguage() {
+          var pModals = document.getElementById('panelModals');
+          var lModals = document.getElementById('labelModals');
+          var cModals = document.getElementById('copyModals');
+
+          var pHad = document.getElementById('panelHadBetter');
+          var lHad = document.getElementById('labelHadBetter');
+          var cHad = document.getElementById('copyHadBetter');
+
+          var pPhr = document.getElementById('panelPhrasal');
+          var lPhr = document.getElementById('labelPhrasal');
+          var cPhr = document.getElementById('copyPhrasal');
+
+          if (arMode) {
+            langSwitchBtn.classList.add('is-ar');
+            langSwitchLabel.textContent = 'English Explanation';
+
+            pModals.classList.add('ar-explain');
+            lModals.textContent = 'شرح القاعدة بالعربية (أفعال النصيحة المساعدة)';
+            cModals.innerHTML =
+              '<p>نستخدم <strong>should</strong> و <strong>ought to</strong> و <strong>might</strong> و <strong>could</strong> لإعطاء النصيحة. تأتي <strong>ought to</strong> أقوى من <strong>should</strong>، بينما <strong>might</strong> و <strong>could</strong> أقل قوة.</p>' +
+              '<p>يأتي بعدها الفعل الأساسي مجردا، وفي النفي نستخدم <strong>shouldn\'t</strong> أو <strong>ought not to</strong>.</p>';
+
+            pHad.classList.add('ar-explain');
+            lHad.textContent = 'شرح القاعدة بالعربية (صيغة had better)';
+            cHad.innerHTML =
+              '<p>نستخدم <strong>had better</strong> لإعطاء نصيحة قوية وهي أقوى من <strong>should</strong> و <strong>ought to</strong>، ويمكن اختصار <strong>had</strong> إلى <strong>\'d</strong> مثل: <strong>You\'d better</strong>.</p>' +
+              '<p>في النفي نضع <strong>not</strong> بعد had better لتصبح <strong>had better not</strong> متبوعة بالفعل المجرد، مثل: <strong>You\'d better not take it</strong>.</p>';
+
+            pPhr.classList.add('ar-explain');
+            lPhr.textContent = 'شرح القاعدة بالعربية (الأفعال المركبة من كلمتين أو ثلاث)';
+            cPhr.innerHTML =
+              '<p>معنى الأفعال المركبة غالبا يختلف عن معنى كل كلمة منفردة؛ مثل: <strong>put off</strong> (يؤجل)، <strong>give up</strong> (يتوقف عن)، <strong>take up</strong> (يبدأ نشاطا)، <strong>throw away</strong> (يرمي/يتخلص من)، <strong>turn down</strong> (يرفض)، <strong>get along with</strong> (ينسجم مع)، <strong>put up with</strong> (يتحمل).</p>' +
+              '<p>إذا كان المفعول به <strong>ضميرا</strong> (مثل it أو them) نضعه <strong>بين الفعل والظرف</strong> (<strong>throw them away</strong>). أما الأسماء فيمكن وضعها بين الفعل والظرف أو بعدهما.</p>';
+          } else {
+            langSwitchBtn.classList.remove('is-ar');
+            langSwitchLabel.textContent = 'شرح القواعد بالعربي';
+
+            pModals.classList.remove('ar-explain');
+            lModals.textContent = 'Grammar Explanation (English)';
+            cModals.innerHTML =
+              '<p>Use <strong>should</strong>, <strong>ought to</strong>, <strong>might</strong>, and <strong>could</strong> to give advice. <strong>Ought to</strong> is stronger than <strong>should</strong>. <strong>Might</strong> and <strong>could</strong> are less strong.</p>' +
+              '<p>Follow each modal with the base form of the verb. In negative sentences, use <strong>shouldn\'t</strong> or <strong>ought not to</strong>.</p>';
+
+            pHad.classList.remove('ar-explain');
+            lHad.textContent = 'Grammar Explanation (English)';
+            cHad.innerHTML =
+              '<p><strong>Had better</strong> is used to give advice. It\'s stronger than <strong>should</strong> and <strong>ought to</strong>. Note: <strong>had</strong> can be contracted to <strong>\'d</strong>.</p>' +
+              '<p>Place <strong>not</strong> after had better for negative advice: <strong>had better not</strong> + base verb (<strong>You\'d better not take it</strong>).</p>';
+
+            pPhr.classList.remove('ar-explain');
+            lPhr.textContent = 'Grammar Explanation (English)';
+            cPhr.innerHTML =
+              '<p>The meaning of two- and three-word verbs is often very different from the words taken separately.</p>' +
+              '<p><strong>Pronoun objects</strong> go between the verb and particle (<strong>Did you throw them away?</strong>). <strong>Nouns</strong> can go between the verb and particle or after the particle.</p>';
+          }
+        }
+
+        langSwitchBtn.addEventListener('click', function () {
+          arMode = !arMode;
+          applyExplanationLanguage();
+        });
+
+        /* -----------------------------------------------------------------
+           4. EXERCISE ANSWER REVEAL BUTTONS ("اضغط هنا لاظهار الجواب")
+           ----------------------------------------------------------------- */
+        document.querySelectorAll('.show-ans-btn[data-ans]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-ans');
+            var drawer = document.getElementById(id);
+            if (!drawer) return;
+            var open = drawer.classList.toggle('open');
+            if (open) {
+              btn.textContent = 'إخفاء الجواب | Hide Answer';
+              btn.classList.add('is-open');
+            } else {
+              btn.textContent = 'اضغط هنا لاظهار الجواب';
+              btn.classList.remove('is-open');
+            }
+          });
+        });
+
+        /* -----------------------------------------------------------------
+           5. WEB AUDIO TONES + CLASSROOM COMPETITION LOGIC
+           ----------------------------------------------------------------- */
+        var ctxAudio = null;
+        var soundToggle = document.getElementById('soundToggle');
+
+        function playEffect(kind) {
+          try {
+            if (!soundToggle || !soundToggle.checked) return;
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            if (!ctxAudio) ctxAudio = new Ctx();
+            if (ctxAudio.state === 'suspended') ctxAudio.resume();
+
+            var t = ctxAudio.currentTime;
+            var osc = ctxAudio.createOscillator();
+            var gain = ctxAudio.createGain();
+            osc.connect(gain);
+            gain.connect(ctxAudio.destination);
+
+            if (kind === 'up') {
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(587.33, t);
+              osc.frequency.setValueAtTime(880, t + 0.08);
+              gain.gain.setValueAtTime(0.14, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+              osc.start(t);
+              osc.stop(t + 0.26);
+            } else if (kind === 'down') {
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(320, t);
+              osc.frequency.linearRampToValueAtTime(210, t + 0.18);
+              gain.gain.setValueAtTime(0.12, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+              osc.start(t);
+              osc.stop(t + 0.21);
+            } else if (kind === 'tick') {
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(523.25, t);
+              gain.gain.setValueAtTime(0.1, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+              osc.start(t);
+              osc.stop(t + 0.14);
+            } else if (kind === 'done') {
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(440, t);
+              osc.frequency.setValueAtTime(349.23, t + 0.15);
+              gain.gain.setValueAtTime(0.11, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+              osc.start(t);
+              osc.stop(t + 0.35);
+            }
+          } catch (e) {}
+        }
+
+        var ptsA = 0;
+        var ptsB = 0;
+        var activeTeam = 'A';
+        var selectedOptionIndex = null;
+        var currentQuestionScored = false;
+
+        var scoreAVal = document.getElementById('scoreAVal');
+        var scoreBVal = document.getElementById('scoreBVal');
+        var selectTeamABtn = document.getElementById('selectTeamABtn');
+        var selectTeamBBtn = document.getElementById('selectTeamBBtn');
+        var teamAInput = document.getElementById('teamAInput');
+        var teamBInput = document.getElementById('teamBInput');
+        var activeTurnLabel = document.getElementById('activeTurnLabel');
+
+        function getTeamLabel(teamKey) {
+          if (teamKey === 'A') {
+            return (teamAInput && teamAInput.value.trim()) ? teamAInput.value.trim() : 'Team A';
+          }
+          return (teamBInput && teamBInput.value.trim()) ? teamBInput.value.trim() : 'Team B';
+        }
+
+        function refreshPoints() {
+          scoreAVal.textContent = String(ptsA);
+          scoreBVal.textContent = String(ptsB);
+        }
+
+        function setActiveTeam(teamKey) {
+          activeTeam = teamKey;
+          if (teamKey === 'A') {
+            selectTeamABtn.classList.add('active-team');
+            selectTeamABtn.textContent = 'Answering Now | الدور الحالي';
+            selectTeamBBtn.classList.remove('active-team');
+            selectTeamBBtn.textContent = 'Select Team B | اختيار الفريق';
+          } else {
+            selectTeamBBtn.classList.add('active-team');
+            selectTeamBBtn.textContent = 'Answering Now | الدور الحالي';
+            selectTeamABtn.classList.remove('active-team');
+            selectTeamABtn.textContent = 'Select Team A | اختيار الفريق';
+          }
+          activeTurnLabel.textContent = 'Active Team: ' + getTeamLabel(activeTeam);
+        }
+
+        selectTeamABtn.addEventListener('click', function () {
+          setActiveTeam('A');
+          playEffect('tick');
+        });
+
+        selectTeamBBtn.addEventListener('click', function () {
+          setActiveTeam('B');
+          playEffect('tick');
+        });
+
+        teamAInput.addEventListener('input', function () {
+          if (activeTeam === 'A') setActiveTeam('A');
+        });
+
+        teamBInput.addEventListener('input', function () {
+          if (activeTeam === 'B') setActiveTeam('B');
+        });
+
+        document.getElementById('plusA').addEventListener('click', function () {
+          ptsA += 2;
+          refreshPoints();
+          playEffect('up');
+        });
+        document.getElementById('minusA').addEventListener('click', function () {
+          ptsA -= 1;
+          refreshPoints();
+          playEffect('down');
+        });
+        document.getElementById('plusB').addEventListener('click', function () {
+          ptsB += 2;
+          refreshPoints();
+          playEffect('up');
+        });
+        document.getElementById('minusB').addEventListener('click', function () {
+          ptsB -= 1;
+          refreshPoints();
+          playEffect('down');
+        });
+
+        var QUIZ_BANK = [
+          {
+            topic: 'Modals: Advice',
+            q: 'Which modal verb gives stronger advice than "should"?',
+            options: ['A. might', 'B. could', 'C. ought to', 'D. can'],
+            correctIndex: 2,
+            en: 'Correct Answer: C. ought to',
+            ar: 'أداة ought to أقوى في النصيحة من should، بينما might و could أقل قوة.'
+          },
+          {
+            topic: 'Had Better',
+            q: 'Choose the correct negative sentence with "had better":',
+            options: [
+              'A. You\'d not better take it.',
+              'B. You\'d better not take it.',
+              'C. You don\'t had better take it.',
+              'D. You\'d better not taking it.'
+            ],
+            correctIndex: 1,
+            en: 'Correct Answer: B. You\'d better not take it.',
+            ar: 'النفي الصحيح هو had better not متبوعا بالفعل المجرد take.'
+          },
+          {
+            topic: 'Pronoun Placement',
+            q: 'I can\'t find my old sneakers. Did you __________? (throw away)',
+            options: [
+              'A. throw away them',
+              'B. throw them away',
+              'C. threw away them',
+              'D. them throw away'
+            ],
+            correctIndex: 1,
+            en: 'Correct Answer: B. throw them away',
+            ar: 'ضمير المفعول به them يأتي دائما بين الفعل throw والظرف away.'
+          },
+          {
+            topic: 'Two-Word Verbs',
+            q: 'Which two-word verb means "postpone"?',
+            options: [
+              'A. give up',
+              'B. turn down',
+              'C. put off',
+              'D. take up'
+            ],
+            correctIndex: 2,
+            en: 'Correct Answer: C. put off',
+            ar: 'الفعل put off يعني يؤجل (postpone).'
+          },
+          {
+            topic: 'Two-Word Verbs',
+            q: 'Which two-word verb means "refuse"?',
+            options: [
+              'A. turn down',
+              'B. put away',
+              'C. fill out',
+              'D. take back'
+            ],
+            correctIndex: 0,
+            en: 'Correct Answer: A. turn down',
+            ar: 'الفعل turn down يعني يرفض (refuse).'
+          },
+          {
+            topic: 'Three-Word Verbs',
+            q: 'Which three-word verb means "accept a bad situation / tolerate"?',
+            options: [
+              'A. get along with',
+              'B. put up with',
+              'C. look forward to',
+              'D. take up with'
+            ],
+            correctIndex: 1,
+            en: 'Correct Answer: B. put up with',
+            ar: 'الفعل الثلاثي put up with يعني يتحمل وضعا سيئا أو شخصا مزعجا.'
+          },
+          {
+            topic: 'Three-Word Verbs',
+            q: 'I __________ well with Fatima. (be friendly)',
+            options: [
+              'A. put up',
+              'B. turn down',
+              'C. get along',
+              'D. throw away'
+            ],
+            correctIndex: 2,
+            en: 'Correct Answer: C. get along',
+            ar: 'الفعل get along with يعني ينسجم أو يكون ودودا مع شخص.'
+          },
+          {
+            topic: 'Exercise A',
+            q: 'When I received the form, I __________. (fill out)',
+            options: [
+              'A. filled out it',
+              'B. filled it out',
+              'C. fill it out',
+              'D. it filled out'
+            ],
+            correctIndex: 1,
+            en: 'Correct Answer: B. filled it out',
+            ar: 'الضمير it يعود على the form ويوضع بين الفعل filled والظرف out.'
+          },
+          {
+            topic: 'Exercise B',
+            q: 'Samuel wants to lose weight. He should __________ eating sweets. (stop)',
+            options: [
+              'A. give up',
+              'B. put off',
+              'C. turn down',
+              'D. put away'
+            ],
+            correctIndex: 0,
+            en: 'Correct Answer: A. give up',
+            ar: 'الفعل give up يعني يتوقف عن أو يقلع عن عادة مثل أكل الحلويات.'
+          },
+          {
+            topic: 'Modals Strength',
+            q: 'Which pair shows modals that are LESS strong for giving advice?',
+            options: [
+              'A. should and had better',
+              'B. ought to and had better',
+              'C. might and could',
+              'D. must and ought to'
+            ],
+            correctIndex: 2,
+            en: 'Correct Answer: C. might and could',
+            ar: 'أداتا might و could أقل قوة في النصيحة مقارنة بـ should و ought to و had better.'
+          }
+        ];
+
+        var idxQ = 0;
+        var arenaNum = document.getElementById('arenaNum');
+        var arenaTopic = document.getElementById('arenaTopic');
+        var arenaQuestion = document.getElementById('arenaQuestion');
+        var mcqOptionsGrid = document.getElementById('mcqOptionsGrid');
+        var arenaRevealBtn = document.getElementById('arenaRevealBtn');
+        var arenaPrevBtn = document.getElementById('arenaPrevBtn');
+        var arenaNextBtn = document.getElementById('arenaNextBtn');
+        var resetMatchBtn = document.getElementById('resetMatchBtn');
+        var arenaAnsBox = document.getElementById('arenaAnsBox');
+        var arenaFeedback = document.getElementById('arenaFeedback');
+        var arenaAnsEn = document.getElementById('arenaAnsEn');
+        var arenaAnsAr = document.getElementById('arenaAnsAr');
+
+        function applyScoreForActiveTeam(isCorrect) {
+          var answeringTeamKey = activeTeam;
+          var teamName = getTeamLabel(answeringTeamKey);
+          var nextTeamKey = answeringTeamKey === 'A' ? 'B' : 'A';
+          var nextTeamName = getTeamLabel(nextTeamKey);
+
+          if (isCorrect) {
+            if (answeringTeamKey === 'A') ptsA += 2;
+            else ptsB += 2;
+            refreshPoints();
+            playEffect('up');
+            arenaFeedback.className = 'feedback-line ok';
+            arenaFeedback.textContent =
+              'Correct Answer (+2 points for ' + teamName + ') | Next turn: ' + nextTeamName +
+              ' | إجابة صحيحة (+2 نقطة) - الدور التالي: ' + nextTeamName;
+          } else {
+            if (answeringTeamKey === 'A') ptsA -= 1;
+            else ptsB -= 1;
+            refreshPoints();
+            playEffect('down');
+            arenaFeedback.className = 'feedback-line bad';
+            arenaFeedback.textContent =
+              'Wrong Answer (-1 point from ' + teamName + ') | Next turn: ' + nextTeamName +
+              ' | إجابة خاطئة (-1 نقطة) - الدور التالي: ' + nextTeamName;
+          }
+
+          setActiveTeam(nextTeamKey);
+        }
+
+        function highlightChoices(showResult) {
+          var row = QUIZ_BANK[idxQ];
+          var buttons = mcqOptionsGrid.querySelectorAll('.mcq-option-btn');
+          buttons.forEach(function (btn, i) {
+            btn.classList.remove('selected', 'correct-choice', 'wrong-choice');
+            if (showResult) {
+              if (i === row.correctIndex) {
+                btn.classList.add('correct-choice');
+              } else if (i === selectedOptionIndex && i !== row.correctIndex) {
+                btn.classList.add('wrong-choice');
+              }
+            } else if (i === selectedOptionIndex) {
+              btn.classList.add('selected');
+            }
+          });
+        }
+
+        function renderQuizItem() {
+          var row = QUIZ_BANK[idxQ];
+          selectedOptionIndex = null;
+          currentQuestionScored = false;
+
+          arenaNum.textContent = 'Question ' + (idxQ + 1) + ' of ' + QUIZ_BANK.length;
+          arenaTopic.textContent = row.topic;
+          arenaQuestion.textContent = row.q;
+          arenaAnsEn.textContent = row.en;
+          arenaAnsAr.textContent = row.ar;
+          arenaFeedback.textContent = '';
+          arenaAnsBox.classList.remove('open');
+          arenaRevealBtn.textContent = 'اضغط هنا لاظهار الجواب';
+          arenaRevealBtn.classList.remove('is-open');
+
+          mcqOptionsGrid.innerHTML = '';
+          row.options.forEach(function (optText, i) {
+            var optBtn = document.createElement('button');
+            optBtn.type = 'button';
+            optBtn.className = 'mcq-option-btn';
+            optBtn.textContent = optText;
+            optBtn.addEventListener('click', function () {
+              if (currentQuestionScored) return;
+              selectedOptionIndex = i;
+              currentQuestionScored = true;
+              var isRight = (i === row.correctIndex);
+              applyScoreForActiveTeam(isRight);
+              highlightChoices(true);
+              arenaAnsBox.classList.add('open');
+              arenaRevealBtn.textContent = 'إخفاء الجواب | Hide Answer';
+              arenaRevealBtn.classList.add('is-open');
+            });
+            mcqOptionsGrid.appendChild(optBtn);
+          });
+        }
+
+        arenaRevealBtn.addEventListener('click', function () {
+          var row = QUIZ_BANK[idxQ];
+          var opened = arenaAnsBox.classList.toggle('open');
+          if (opened) {
+            if (!currentQuestionScored) {
+              arenaFeedback.className = 'feedback-line bad';
+              arenaFeedback.textContent = 'Answer Revealed (No points changed) | تم إظهار الجواب';
+            }
+            highlightChoices(true);
+            arenaRevealBtn.textContent = 'إخفاء الجواب | Hide Answer';
+            arenaRevealBtn.classList.add('is-open');
+            playEffect('tick');
+          } else {
+            arenaRevealBtn.textContent = 'اضغط هنا لاظهار الجواب';
+            arenaRevealBtn.classList.remove('is-open');
+          }
+        });
+
+        arenaPrevBtn.addEventListener('click', function () {
+          idxQ = (idxQ - 1 + QUIZ_BANK.length) % QUIZ_BANK.length;
+          renderQuizItem();
+          playEffect('tick');
+        });
+
+        arenaNextBtn.addEventListener('click', function () {
+          idxQ = (idxQ + 1) % QUIZ_BANK.length;
+          renderQuizItem();
+          playEffect('tick');
+        });
+
+        resetMatchBtn.addEventListener('click', function () {
+          ptsA = 0;
+          ptsB = 0;
+          idxQ = 0;
+          refreshPoints();
+          setActiveTeam('A');
+          renderQuizItem();
+          playEffect('tick');
+        });
+
+        setActiveTeam('A');
+        refreshPoints();
+        renderQuizItem();
+      } catch (err) {
+        document.body.style.opacity = '1';
+        document.body.style.visibility = 'visible';
+      }
+    });
+  </script>
+</body>
+</html>
